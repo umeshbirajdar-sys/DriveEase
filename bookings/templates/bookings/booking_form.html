@@ -1,0 +1,108 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Book Your Car | DriveEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow p-4">
+
+                <h2 class="fw-bold text-center">
+                    Book Your Car
+                </h2>
+
+                <hr>
+
+                <h4>{{ car.brand }} {{ car.name }}</h4>
+
+                <p class="text-success fw-bold">
+                    ₹{{ car.price_per_day }} per day
+                </p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Pickup Date
+                        </label>
+
+                        <input type="date"
+                               name="pickup_date"
+                               id="pickup_date"
+                               min="{{ today }}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Return Date
+                        </label>
+
+                        <input type="date"
+                               name="return_date"
+                               id="return_date"
+                               min="{{ today }}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Pickup Location
+                        </label>
+
+                        <input type="text"
+                               name="pickup_location"
+                               class="form-control"
+                               placeholder="Enter pickup location"
+                               maxlength="200"
+                               required>
+                    </div>
+
+                    <div class="bg-light p-3 rounded mb-3">
+
+                        <h5>Rental Price</h5>
+
+                        <p class="mb-0">
+                            ₹{{ car.price_per_day }} / day
+                        </p>
+
+                        <h6 class="text-success mt-2">
+                            Final amount will be calculated after
+                            selecting your dates.
+                        </h6>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-warning btn-lg w-100">
+                        Confirm Booking Request
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

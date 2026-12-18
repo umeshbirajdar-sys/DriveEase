@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | DriveEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow p-4">
+                <h2 class="text-center fw-bold">Create Account</h2>
+                <p class="text-center text-muted">
+                    Join DriveEase today
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button class="btn btn-warning w-100 mt-3">
+                        Register
+                    </button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Already registered?
+                    <a href="{% url 'login' %}">Login</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

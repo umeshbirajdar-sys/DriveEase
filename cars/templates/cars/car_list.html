@@ -1,0 +1,159 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Available Cars | DriveEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Find Your Perfect Car</h1>
+        <p class="text-muted">
+            Search and book your favourite vehicle.
+        </p>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="card shadow-sm p-4 mb-5">
+
+        <form method="GET">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Search Car</label>
+                    <input type="text"
+                           name="search"
+                           value="{{ search }}"
+                           class="form-control"
+                           placeholder="Car name or brand">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Pickup Date</label>
+                    <input type="date"
+                           name="pickup_date"
+                           id="pickup_date"
+                           value="{{ pickup_date }}"
+                           min="{{ today }}"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Return Date</label>
+                    <input type="date"
+                           name="return_date"
+                           id="return_date"
+                           value="{{ return_date }}"
+                           min="{{ today }}"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit"
+                            class="btn btn-warning w-100">
+                        Search Available Cars
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for car in cars %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card shadow h-100">
+
+                {% if car.image %}
+                    <img src="{{ car.image.url }}"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;"
+                         alt="{{ car.name }}">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex
+                                justify-content-center align-items-center"
+                         style="height:220px;">
+                        No Image Available
+                    </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold">
+                        {{ car.brand }} {{ car.name }}
+                    </h4>
+
+                    <p class="text-muted">
+                        {{ car.category }}
+                    </p>
+
+                    <p>
+                        Fuel: {{ car.fuel_type }}<br>
+                        Transmission: {{ car.transmission }}<br>
+                        Seats: {{ car.seats }}
+                    </p>
+
+                    <h5 class="text-success">
+                        ₹{{ car.price_per_day }} / day
+                    </h5>
+
+                    <span class="badge bg-success mb-3">
+                        Available
+                    </span>
+
+                    <a href="{% url 'car_detail' car.id %}"
+                       class="btn btn-dark w-100">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center py-5">
+            <h4>No cars found!</h4>
+            <p class="text-muted">
+                Try different search dates or another car.
+            </p>
+            <a href="{% url 'car_list' %}"
+               class="btn btn-warning">
+                Clear Search
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+const pickupInput = document.getElementById('pickup_date');
+const returnInput = document.getElementById('return_date');
+
+pickupInput.addEventListener('change', function () {
+    returnInput.min = this.value;
+
+    if (returnInput.value && returnInput.value <= this.value) {
+        returnInput.value = '';
+    }
+});
+</script>
+
+{% endblock %}

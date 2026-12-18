@@ -1,0 +1,672 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DriveEase | Premium Car Rentals{% endblock %}
+
+{% block extra_css %}
+<style>
+body {
+    background: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.section-heading {
+    color: #172033;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    color: #777;
+}
+
+/* HERO */
+.premium-hero {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #101827;
+    color: white;
+}
+
+.premium-hero .carousel,
+.premium-hero .carousel-inner,
+.premium-hero .carousel-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.premium-hero .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(8,15,29,.96) 0%,
+        rgba(8,15,29,.78) 45%,
+        rgba(8,15,29,.20) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    animation: slideUp 1s ease;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #ffc107;
+    border: 1px solid rgba(255,193,7,.7);
+    border-radius: 30px;
+    padding: 11px 22px;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.premium-hero h1 {
+    font-size: clamp(45px,6vw,82px);
+    line-height: 1.08;
+    font-weight: 800;
+    margin-top: 30px;
+}
+
+.premium-hero h1 span {
+    color: #ffc107;
+}
+
+.premium-hero p {
+    color: #e0e5ed;
+    font-size: 19px;
+    max-width: 620px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.btn-gold {
+    display: inline-block;
+    background: #ffc107;
+    color: #172033;
+    border: none;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-gold:hover {
+    background: #e5a900;
+    color: #172033;
+    transform: translateY(-4px);
+}
+
+.btn-outline-light-custom {
+    display: inline-block;
+    color: white;
+    border: 1px solid white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-outline-light-custom:hover {
+    background: white;
+    color: #172033;
+    transform: translateY(-4px);
+}
+
+.premium-hero .carousel-indicators {
+    z-index: 3;
+    margin-bottom: 25px;
+}
+
+.premium-hero .carousel-indicators button {
+    width: 30px;
+    height: 4px;
+    border-radius: 5px;
+}
+
+/* FEATURED CARS */
+.featured-section {
+    background: #f8f9fc;
+}
+
+.featured-car-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid #e8e8e8;
+    transition: .3s ease;
+}
+
+.featured-car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.featured-car-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #e9edf3;
+}
+
+.featured-car-info {
+    padding: 22px;
+}
+
+.featured-car-info h5 {
+    color: #172033;
+    font-weight: 700;
+}
+
+.featured-car-price {
+    color: #d49b00;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* STATISTICS */
+.stats-section {
+    background: white;
+    padding: 35px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #172033;
+}
+
+.stat-label {
+    color: #777;
+    font-size: 14px;
+}
+
+/* FEATURES */
+.feature-card {
+    background: white;
+    padding: 32px;
+    height: 100%;
+    border: 1px solid #e9ebef;
+    border-radius: 16px;
+    transition: .35s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(23,32,51,.10);
+    border-color: #ffc107;
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff5d6;
+    border-radius: 16px;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+/* CATEGORIES */
+.category-card {
+    background: white;
+    padding: 35px 25px;
+    height: 100%;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid #e9ebef;
+    transition: .35s;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.09);
+}
+
+.category-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.category-card h5 {
+    font-weight: bold;
+    color: #172033;
+}
+
+/* CTA */
+.cta-section {
+    background: linear-gradient(120deg,#172033,#263b5b);
+    color: white;
+    padding: 75px 25px;
+    border-radius: 20px;
+}
+
+.cta-section h2 {
+    font-weight: 800;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:767px) {
+    .premium-hero {
+        min-height: 650px;
+    }
+
+    .premium-hero h1 {
+        font-size: 45px;
+    }
+
+    .premium-hero p {
+        font-size: 16px;
+    }
+
+    .hero-content {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .hero-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .featured-car-image {
+        height: 210px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PREMIUM BACKGROUND SLIDER -->
+<section class="premium-hero">
+
+    <div id="carSlider"
+         class="carousel slide carousel-fade"
+         data-bs-ride="carousel"
+         data-bs-interval="4000">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{% static 'images/bmw.jpg' %}" alt="BMW Luxury Car">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/mercedes.jpg' %}" alt="Mercedes Luxury Car">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/audi.jpg' %}" alt="Audi Luxury Car">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/porsche.jpg' %}" alt="Porsche Sports Car">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/luxury.jpg' %}" alt="Luxury Sports Car">
+            </div>
+
+        </div>
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carSlider"
+                    data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="BMW"></button>
+
+            <button type="button" data-bs-target="#carSlider"
+                    data-bs-slide-to="1" aria-label="Mercedes"></button>
+
+            <button type="button" data-bs-target="#carSlider"
+                    data-bs-slide-to="2" aria-label="Audi"></button>
+
+            <button type="button" data-bs-target="#carSlider"
+                    data-bs-slide-to="3" aria-label="Porsche"></button>
+
+            <button type="button" data-bs-target="#carSlider"
+                    data-bs-slide-to="4" aria-label="Luxury Car"></button>
+        </div>
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-lg-9">
+
+                <span class="hero-tag">
+                    PREMIUM CAR RENTAL EXPERIENCE
+                </span>
+
+                <h1>
+                    Your Journey.<br>
+                    Your <span>Freedom.</span>
+                </h1>
+
+                <p>
+                    Discover the perfect car for every journey.
+                    Enjoy a simple booking experience, flexible
+                    schedules and a collection of premium vehicles.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+
+                    <a href="/cars/" class="btn-gold">
+                        Explore Our Cars →
+                    </a>
+
+                    <a href="/cars/" class="btn-outline-light-custom">
+                        Book Your Ride
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FEATURED LUXURY CARS -->
+<section class="featured-section py-5">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-5">
+
+            <div>
+                <span class="text-warning fw-bold">
+                    OUR COLLECTION
+                </span>
+
+                <h2 class="section-heading display-6 mt-2">
+                    Featured Luxury Cars
+                </h2>
+
+                <p class="section-subtitle">
+                    Choose your perfect car for your next journey.
+                </p>
+            </div>
+
+            <a href="/cars/" class="btn btn-dark">
+                View All Cars →
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for car in featured_cars %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="featured-car-card">
+
+                    {% if car.image %}
+                        <img src="{{ car.image.url }}"
+                             class="featured-car-image"
+                             alt="{{ car.brand }} {{ car.name }}">
+                    {% else %}
+                        <div class="featured-car-image d-flex align-items-center justify-content-center">
+                            <span class="display-1">🚘</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="featured-car-info">
+
+                        <span class="badge bg-success mb-2">
+                            Available
+                        </span>
+
+                        <h5>
+                            {{ car.brand }} {{ car.name }}
+                        </h5>
+
+                        <p class="text-muted mb-2">
+                            {{ car.fuel_type }} |
+                            {{ car.transmission }} |
+                            {{ car.seats }} Seats
+                        </p>
+
+                        <div class="featured-car-price">
+                            ₹{{ car.price_per_day }}
+                            <small class="text-muted fs-6">/ day</small>
+                        </div>
+
+                        <a href="/cars/" class="btn btn-outline-dark w-100 mt-3">
+                            View Cars
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center py-5">
+
+                <h5>No cars available yet.</h5>
+
+                <p class="text-muted">
+                    Add cars through your admin dashboard to display them here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Online Access</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Booking Convenience</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">Easy</div>
+                <div class="stat-label">Online Reservations</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">Fast</div>
+                <div class="stat-label">Booking Process</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="container py-5 my-4">
+
+    <div class="text-center mb-5">
+        <span class="text-warning fw-bold">WHY DRIVEEASE</span>
+
+        <h2 class="section-heading display-6 mt-2">
+            More Than Just a Car Rental
+        </h2>
+
+        <p class="section-subtitle">
+            Everything you need for a comfortable journey.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🚘</div>
+                <h5 class="fw-bold">Premium Collection</h5>
+                <p class="text-muted mb-0">
+                    Explore different vehicles and choose
+                    the car that suits your journey.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h5 class="fw-bold">Simple Booking</h5>
+                <p class="text-muted mb-0">
+                    Select your pickup and return dates
+                    and submit your booking online.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h5 class="fw-bold">Reliable Reservations</h5>
+                <p class="text-muted mb-0">
+                    Check vehicle availability before
+                    submitting your reservation.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CAR CATEGORIES -->
+<section class="py-5" style="background:#eef1f6;">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="text-warning fw-bold">FIND YOUR RIDE</span>
+
+            <h2 class="section-heading display-6 mt-2">
+                Explore Car Categories
+            </h2>
+
+            <p class="section-subtitle">
+                Find a vehicle for your next adventure.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="category-card">
+                    <div class="category-icon">🚗</div>
+                    <h5>Sedans</h5>
+                    <p class="text-muted">
+                        Comfortable rides for everyday journeys.
+                    </p>
+                    <a href="/cars/" class="btn btn-outline-dark">
+                        Explore Cars
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card">
+                    <div class="category-icon">🚙</div>
+                    <h5>SUVs</h5>
+                    <p class="text-muted">
+                        Spacious vehicles for bigger journeys.
+                    </p>
+                    <a href="/cars/" class="btn btn-outline-dark">
+                        Explore Cars
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card">
+                    <div class="category-icon">🏎️</div>
+                    <h5>Luxury Cars</h5>
+                    <p class="text-muted">
+                        Discover a premium driving experience.
+                    </p>
+                    <a href="/cars/" class="btn btn-outline-dark">
+                        Explore Cars
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="container py-5 my-4">
+
+    <div class="cta-section text-center">
+
+        <span class="text-warning fw-bold">
+            YOUR NEXT JOURNEY STARTS HERE
+        </span>
+
+        <h2 class="display-6 mt-3">
+            Ready to Hit the Road?
+        </h2>
+
+        <p class="text-light mt-3">
+            Find your perfect car and make your next journey memorable.
+        </p>
+
+        <a href="/cars/" class="btn-gold d-inline-block mt-3">
+            Book Your Car Now →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

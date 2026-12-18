@@ -1,0 +1,66 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Booking Submitted | DriveEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow p-5 text-center">
+
+        <h1 class="text-success">
+            Booking Request Submitted!
+        </h1>
+
+        <p class="lead mt-3">
+            Your booking request has been saved successfully.
+        </p>
+
+        <hr>
+
+        <h4>{{ booking.car.brand }} {{ booking.car.name }}</h4>
+
+        <p>
+            Booking ID: #{{ booking.id }}
+        </p>
+
+        <p>
+            Pickup: {{ booking.pickup_date }}
+        </p>
+
+        <p>
+            Return: {{ booking.return_date }}
+        </p>
+
+        <p>
+            Total Days: {{ booking.total_days }}
+        </p>
+
+        <h3 class="text-success">
+            ₹{{ booking.total_price }}
+        </h3>
+
+        <span class="badge bg-warning text-dark">
+            Pending Admin Approval
+        </span>
+
+        <div class="mt-4">
+
+            <a href="{% url 'my_bookings' %}"
+               class="btn btn-dark">
+                View My Bookings
+            </a>
+
+            <a href="{% url 'car_list' %}"
+               class="btn btn-warning">
+                Explore More Cars
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

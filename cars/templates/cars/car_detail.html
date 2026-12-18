@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ car.name }} | DriveEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row g-5">
+
+        <div class="col-lg-6">
+
+            {% if car.image %}
+                <img src="{{ car.image.url }}"
+                     class="img-fluid rounded shadow"
+                     alt="{{ car.name }}">
+            {% else %}
+                <div class="bg-secondary text-white p-5 rounded">
+                    Car image unavailable
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h1 class="fw-bold">
+                {{ car.brand }} {{ car.name }}
+            </h1>
+
+            <h3 class="text-success mt-3">
+                ₹{{ car.price_per_day }} / day
+            </h3>
+
+            <hr>
+
+            <p><strong>Category:</strong> {{ car.category }}</p>
+            <p><strong>Fuel:</strong> {{ car.fuel_type }}</p>
+            <p><strong>Transmission:</strong> {{ car.transmission }}</p>
+            <p><strong>Seats:</strong> {{ car.seats }}</p>
+
+            <p>{{ car.description }}</p>
+
+            <span class="badge bg-success">
+                Available for booking
+            </span>
+
+            <div class="mt-4">
+
+                {% if user.is_authenticated %}
+
+                    <a href="/bookings/create/{{ car.id }}/"
+                       class="btn btn-warning btn-lg">
+                        Book This Car
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-warning btn-lg">
+                        Login to Book
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

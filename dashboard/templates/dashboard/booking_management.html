@@ -1,0 +1,375 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Manage Bookings | DriveEase{% endblock %}
+
+{% block content %}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #172033, #344968);
+        color: white;
+        padding: 28px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    .booking-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+    .booking-table th {
+        background: #f3f5f9;
+        color: #555;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .booking-table td {
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .booking-id {
+        font-weight: 700;
+        color: #172033;
+    }
+
+    .action-buttons form {
+        display: inline-block;
+    }
+</style>
+
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h2 class="fw-bold mb-2">
+                <i class="bi bi-calendar-check me-2"></i>
+                Booking Management
+            </h2>
+
+            <p class="mb-0 text-light">
+                Review, approve and manage customer bookings.
+            </p>
+        </div>
+
+        <a href="{% url 'dashboard_home' %}"
+           class="btn btn-warning fw-bold">
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH AND FILTER -->
+
+<div class="card booking-card mb-4">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">Search and Filter Bookings</h5>
+
+        <form method="GET">
+
+            <div class="row g-3">
+
+                <div class="col-lg-5">
+
+                    <label class="form-label fw-semibold">
+                        Search
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Customer name or car name..."
+                        value="{{ search }}"
+                    >
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <label class="form-label fw-semibold">
+                        Booking Status
+                    </label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="">All Bookings</option>
+
+                        <option value="Pending"
+                            {% if selected_status == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Confirmed"
+                            {% if selected_status == 'Confirmed' %}selected{% endif %}>
+                            Confirmed
+                        </option>
+
+                        <option value="Rejected"
+                            {% if selected_status == 'Rejected' %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                        <option value="Cancelled"
+                            {% if selected_status == 'Cancelled' %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                        <option value="Completed"
+                            {% if selected_status == 'Completed' %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-3 d-flex align-items-end gap-2">
+
+                    <button type="submit" class="btn btn-dark w-100">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <a href="{% url 'booking_management' %}"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- BOOKING TABLE -->
+
+<div class="card booking-card">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+                <h5 class="fw-bold mb-1">All Bookings</h5>
+                <p class="text-muted small mb-0">
+                    Customer booking records and actions
+                </p>
+            </div>
+
+            <span class="badge bg-dark p-2">
+                {{ bookings|length }} Records
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover booking-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Car</th>
+                        <th>Pickup Date</th>
+                        <th>Return Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td class="booking-id">
+                            #{{ booking.id }}
+                        </td>
+
+                        <td>
+                            <i class="bi bi-person-circle text-secondary me-1"></i>
+                            {{ booking.customer.username }}
+                        </td>
+
+                        <td>
+                            <i class="bi bi-car-front text-secondary me-1"></i>
+                            {{ booking.car.brand }} {{ booking.car.name }}
+                        </td>
+
+                        <td>
+                            {{ booking.pickup_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ booking.return_date|date:"d M Y" }}
+                        </td>
+
+                        <td class="fw-bold text-primary">
+                            ₹{{ booking.total_price }}
+                        </td>
+
+                        <td>
+
+                            {% if booking.status == 'Confirmed' %}
+
+                                <span class="badge bg-success status-badge">
+                                    Confirmed
+                                </span>
+
+                            {% elif booking.status == 'Pending' %}
+
+                                <span class="badge bg-warning text-dark status-badge">
+                                    Pending
+                                </span>
+
+                            {% elif booking.status == 'Rejected' %}
+
+                                <span class="badge bg-danger status-badge">
+                                    Rejected
+                                </span>
+
+                            {% elif booking.status == 'Cancelled' %}
+
+                                <span class="badge bg-secondary status-badge">
+                                    Cancelled
+                                </span>
+
+                            {% elif booking.status == 'Completed' %}
+
+                                <span class="badge bg-primary status-badge">
+                                    Completed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="action-buttons">
+
+                            {% if booking.status == 'Pending' %}
+
+                                <form method="POST"
+                                      action="{% url 'update_booking_status' booking.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        name="status"
+                                        value="Confirmed"
+                                        class="btn btn-success btn-sm mb-1"
+                                        onclick="return confirm('Confirm this booking?');">
+
+                                        <i class="bi bi-check-circle"></i>
+                                        Approve
+
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        name="status"
+                                        value="Rejected"
+                                        class="btn btn-danger btn-sm mb-1"
+                                        onclick="return confirm('Reject this booking?');">
+
+                                        <i class="bi bi-x-circle"></i>
+                                        Reject
+
+                                    </button>
+
+                                </form>
+
+                            {% elif booking.status == 'Confirmed' %}
+
+                                <form method="POST"
+                                      action="{% url 'update_booking_status' booking.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        name="status"
+                                        value="Completed"
+                                        class="btn btn-primary btn-sm"
+                                        onclick="return confirm('Mark this booking as completed?');">
+
+                                        <i class="bi bi-check2-all"></i>
+                                        Complete
+
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="text-muted small">
+                                    No action
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="8" class="text-center py-5">
+
+                            <i class="bi bi-calendar-x fs-1 text-muted"></i>
+
+                            <h5 class="mt-3">No Bookings Found</h5>
+
+                            <p class="text-muted mb-0">
+                                Try changing your search or filter.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
